@@ -17,7 +17,7 @@ export interface PluginCatalogIndex {
 export const PLUGIN_CATALOG_INDEX: PluginCatalogIndex = {
   schemaVersion: 1,
   catalogVersion: "v1",
-  catalogSha256: "339b7c200e0a8e34b5bfefb8fd7856040ad2517b851f8771e90d28f592f356ba",
+  catalogSha256: "23805877b1da9eeb43f90b4e45131465d8d0dc52b57e2414a95dc73ace125660",
   updatedAt: "2026-11-10T00:00:00.000Z",
   plugins: [
     { slug: "aave", version: "1.0.0", featured: true },
@@ -228,6 +228,7 @@ export const PLUGIN_CATALOG_INDEX: PluginCatalogIndex = {
     { slug: "public", version: "1.0.0", featured: false },
     { slug: "pylon", version: "1.0.0", featured: false },
     { slug: "qonto", version: "1.0.0", featured: false },
+    { slug: "radaario", version: "26.12.30", featured: false },
     { slug: "quo", version: "1.0.0", featured: false },
     { slug: "raindrop", version: "1.0.0", featured: false },
     { slug: "ramp", version: "1.0.0", featured: false },
@@ -7899,6 +7900,44 @@ export const PLUGIN_CATALOG_DETAILS: Record<string, PluginCatalogDetail> = {
     websiteUrl: "https://qonto.com",
     privacyPolicyUrl: "https://legal.qonto.com/en#template-6uiwuhdde",
     termsUrl: "https://legal.qonto.com/en",
+    skills: [],
+  },
+  radaario: {
+    slug: "radaario",
+    name: "RADAAR",
+    tagline: "Social media management",
+    description:
+      "RADAAR lets agents draft, schedule, and publish posts across connected social media channels, manage reusable posts in content pools, read and reply to inbox conversations, track brand mentions, and review channel analytics. Agents can also source content ideas from RSS feeds, YouTube, quotes, hashtags, and stock media, generate AI images and videos, and manage RADAAR subscriptions, team members, labels, short links, and task boards. Access requires a RADAAR subscription on a plan that includes MCP, and users connect via the server's Sign In flow.",
+    category: "automation",
+    creatorName: "RADAAR",
+    iconUrl: "https://marketing.radaar.io/assets/radaar-io-icon.webp",
+    version: "26.12.30",
+    prompts: [
+      { id: "prompt-week", text: "Which posts are scheduled for this week?" },
+      { id: "prompt-draft", text: "Draft a LinkedIn and X post about our new release, but do not schedule it." },
+      { id: "prompt-inbox", text: "Summarize the inbox conversations that have no reply yet." },
+      { id: "prompt-analytics", text: "How did my social media channels perform in the last 30 days?" },
+      { id: "prompt-ideas", text: "Find RSS feeds and trending hashtags for our next marketing posts." },
+      { id: "prompt-image", text: "Generate an AI image for our summer campaign post and attach it to a draft." },
+    ],
+    apps: [
+      {
+        id: "radaar-io-mcp-server",
+        name: "RADAAR",
+        description:
+          "Manage social media publishing, content pools, unified inbox conversations, monitoring, analytics, AI media generation, links, and tasks through RADAAR's MCP server.",
+        iconUrl: "https://marketing.radaar.io/assets/radaar-io-icon.webp",
+        server: {
+          name: "RADAAR",
+          transport: "http",
+          url: "https://mcp.radaar.io",
+          auth: [{ id: "radaar-io-oauth-20-client", kind: "link", label: "Sign In" }],
+        },
+      },
+    ],
+    websiteUrl: "https://www.radaar.io",
+    privacyPolicyUrl: "https://www.radaar.io/legal/privacy-policy/",
+    termsUrl: "https://www.radaar.io/legal/terms-of-use/",
     skills: [],
   },
   quo: {

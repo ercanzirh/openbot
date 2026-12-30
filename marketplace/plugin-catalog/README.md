@@ -596,3 +596,28 @@ The agent works only on the apps of the signed-in Outer account, with the same r
 account. It can also delete apps, restore a database from a backup, set app secrets and custom
 domains, and add collaborators by email. Outer marks logs, database rows and diffs that can hold
 visitor text as untrusted.
+
+## RADAAR
+
+The listing connects to RADAAR's own MCP server at `https://mcp.radaar.io`. It answers 401 with a
+`Bearer` challenge. RADAAR's authorization server publishes dynamic registration, PKCE S256,
+refresh tokens and `none` token authentication (checked 2026-12-30), so OpenBot registers a
+client during sign-in and stores the tokens in encrypted storage. The resource metadata lists
+`read` and `write` scopes.
+
+The listing uses browser sign-in only. The user selects Sign In and authorizes RADAAR in the
+browser. A RADAAR subscription on a plan that includes MCP is required.
+
+The tools cover publishing (scheduler posts, content pool, media, links and scheduling), content
+ideas (RSS, YouTube, quotes, hashtags, stock media, captions), the social inbox, monitoring,
+analytics, AI image and video generation, settings, short links, task boards, web utilities and
+RADAAR support. Agents can publish posts and send inbox messages, so review each action before
+approval.
+
+Troubleshooting:
+
+- Sign-in returns "The authorization server does not support dynamic registration": RADAAR's
+  published metadata is missing `registration_endpoint`. The server must advertise it before
+  OpenBot can register a client.
+- The agent sees no channels or posts: the account has more than one subscription. Ask the agent
+  to list subscriptions first and select the MCP-enabled one.
